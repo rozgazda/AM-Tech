@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMtech — Stolarka PCV i Aluminium | Łęki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,600;0,800;0,900;1,300;1,800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --o:#F25C05;--o2:#FF7A2B;
+  --bk:#0A0A0A;--bk2:#111111;--dk:#181818;
+  --gr:#777;--mt:#444;--bd:#222;
+  --wh:#F8F6F2;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--wh);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--o);color:var(--bk)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--o)}
+
+/* ─── CANVAS BG ─── */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ─── SCROLL LINE ─── */
+.scl{position:fixed;top:0;left:0;height:2px;width:0;background:var(--o);z-index:9000;pointer-events:none;transition:width .04s linear}
+
+/* ─── CURSOR ─── */
+.cur{position:fixed;width:10px;height:10px;background:var(--o);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s}
+.cur-r{position:fixed;width:36px;height:36px;border:1px solid rgba(242,92,5,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),border-color .3s}
+.cur.big{width:54px;height:54px;opacity:.18}
+.cur-r.big{width:80px;height:80px;border-color:var(--o)}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.4rem clamp(1.5rem,5vw,4rem);transition:background .4s,border-color .4s}
+nav.sc{background:rgba(10,10,10,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd)}
+.nav-tel{font-size:.78rem;font-weight:600;letter-spacing:.03em;color:var(--gr);text-decoration:none;transition:color .2s}
+.nav-tel:hover{color:var(--wh)}
+
+/* ─── LOGO TEXT ─── */
+.logo-wrap{text-decoration:none;display:flex;align-items:baseline;gap:0;line-height:1}
+.logo-am{font-family:'Archivo',sans-serif;font-weight:300;font-style:italic;font-size:1.6rem;letter-spacing:-.05em;color:rgba(248,246,242,.55)}
+.logo-tech{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.6rem;letter-spacing:-.05em;color:var(--wh)}
+.logo-dot{font-family:'Archivo',sans-serif;font-weight:900;font-size:1.9rem;color:var(--o);line-height:0;margin-left:1px}
+
+/* ─── STACK ─── */
+.sec{
+  position:sticky;top:0;min-height:100svh;overflow:hidden;
+  will-change:transform,opacity;
+  transition:transform .12s ease-out, opacity .12s ease-out, border-radius .12s ease-out;
+}
+
+/* ─── S1 HERO ─── */
+#s1{
+  background:var(--bk);z-index:10;
+  height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  position:relative;
+}
+/* Full-bleed background image */
+#s1::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url('assets/p9_img5.jpg') center 45%/cover no-repeat;
+  filter:brightness(.38) contrast(1.1) saturate(.65);
+  transform:scale(1.04);
+  transition:transform 10s ease-out;
+  z-index:0;
+}
+#s1.loaded::before{transform:scale(1)}
+/* Bottom gradient so text is readable */
+#s1::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,10,10,.95) 0%, rgba(10,10,10,.55) 50%, rgba(10,10,10,.2) 100%);
+  z-index:1;
+}
+.h-top{
+  position:relative;z-index:2;
+  padding:0 clamp(1.5rem,5vw,4rem) 0;
+  flex:1;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.h-tag{font-size:.65rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;opacity:0;animation:fi .8s var(--ease) .3s forwards}
+.h-tag::before{content:'';width:1.25rem;height:1px;background:var(--o)}
+.h-ttl{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(3.8rem,10.5vw,12.5rem);line-height:.87;letter-spacing:-.05em;color:var(--wh)}
+.h-ttl .ln{display:block;overflow:hidden}
+.h-ttl .ln span{display:block;transform:translateY(110%);animation:lu 1s var(--ease) forwards}
+.h-ttl .ln:nth-child(1) span{animation-delay:.45s}
+.h-ttl .ln:nth-child(2) span{animation-delay:.6s;font-weight:300;font-style:italic}
+.h-ttl .ln:nth-child(3) span{animation-delay:.75s;color:var(--o)}
+.h-bar{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;
+  padding:1.75rem 0;
+  border-top:1px solid rgba(255,255,255,.1);
+  margin-top:2rem;
+  opacity:0;animation:fi .8s var(--ease) 1s forwards;
+}
+.h-desc{font-size:clamp(.85rem,1.1vw,.95rem);line-height:1.75;color:rgba(248,246,242,.65);max-width:40ch;letter-spacing:.01em}
+.h-meta{font-family:'Archivo',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--mt);text-transform:uppercase;text-align:right;line-height:1.7}
+.h-hint{position:absolute;bottom:2.5rem;left:clamp(1.5rem,5vw,4rem);display:flex;align-items:center;gap:.75rem;opacity:0;animation:fi .8s var(--ease) 1.5s forwards;z-index:2}
+.h-hint-l{width:1px;height:2.5rem;background:linear-gradient(to bottom,transparent,var(--o));animation:hp 2.2s ease-in-out infinite}
+.h-hint-t{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mt);writing-mode:vertical-rl}
+@keyframes hp{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ─── S2 MARQUEE ─── */
+#s2{position:sticky;top:0;min-height:unset;z-index:20;background:var(--bk2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:1rem 0;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq:hover{animation-play-state:paused}
+.mi{display:flex;align-items:center;gap:2.5rem;padding:0 2.5rem;font-family:'Archivo',sans-serif;font-size:.63rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--mt);white-space:nowrap}
+.md{width:4px;height:4px;background:var(--o);border-radius:50%;flex-shrink:0}
+
+/* ─── S3 O NAS ─── */
+#s3{background:var(--dk);z-index:30;display:grid;grid-template-columns:1fr 1fr}
+.s3l{padding:clamp(4rem,7vw,6.5rem) clamp(1.5rem,4vw,4rem);border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center}
+.s3r{padding:clamp(4rem,7vw,6.5rem) clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;gap:2rem}
+.stag{font-size:.63rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--o);display:flex;align-items:center;gap:.7rem;margin-bottom:1.75rem}
+.stag::before{content:'';width:1.25rem;height:1px;background:var(--o)}
+.bt{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2.8rem,5vw,5.2rem);line-height:.91;letter-spacing:-.045em;color:var(--wh);margin-bottom:2rem}
+.bt em{font-style:italic;font-weight:300;color:rgba(248,246,242,.3)}
+.bt .or{color:var(--o);font-style:normal}
+.bdy{font-size:.9rem;line-height:1.78;color:var(--gr);letter-spacing:.01em;max-width:38ch}
+.stats{display:flex;gap:0;border-top:1px solid var(--bd);padding-top:2rem;margin-top:2.5rem}
+.stat{flex:1;padding-right:1.5rem;margin-right:1.5rem;border-right:1px solid var(--bd)}
+.stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.sn{font-family:'Archivo',sans-serif;font-weight:900;font-size:2.6rem;letter-spacing:-.06em;line-height:1;color:var(--wh);display:block}
+.sn sup{font-size:1.2rem;color:var(--o)}
+.sl{font-size:.63rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mt);margin-top:.3rem;display:block}
+.feats{display:flex;flex-direction:column}
+.feat{display:flex;align-items:flex-start;gap:1.25rem;padding:1.3rem 0;border-bottom:1px solid var(--bd);transition:padding-left .3s var(--ease);cursor:default}
+.feat:first-child{border-top:1px solid var(--bd)}
+.feat:hover{padding-left:.5rem}
+.fn{font-size:.58rem;font-weight:800;color:var(--o);letter-spacing:.1em;flex-shrink:0;margin-top:.15rem}
+.ft{font-family:'Archivo',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:-.01em;color:var(--wh);margin-bottom:.15rem}
+.fx{font-size:.78rem;color:var(--mt);line-height:1.55}
+
+/* s3 image */
+.s3-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 30%;display:block;filter:brightness(.55) contrast(1.1) saturate(.7)}
+
+/* ─── S4 OFERTA ─── */
+#s4{background:var(--bk);z-index:40;padding:clamp(3rem,5vw,5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,3vw,3rem);display:flex;flex-direction:column;justify-content:flex-start;min-height:100svh;overflow:visible}
+.oh{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:2rem;margin-bottom:2rem;padding-bottom:1.75rem;border-bottom:1px solid var(--bd)}
+.ot{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,3.8rem);line-height:.9;letter-spacing:-.05em;color:var(--wh)}
+.ot em{font-style:italic;font-weight:300;color:var(--o)}
+.od{font-size:.88rem;line-height:1.7;color:var(--gr);max-width:32ch;letter-spacing:.01em}
+.og{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd)}
+.oc{background:var(--bk);position:relative;overflow:hidden;cursor:default;transition:background .35s;display:flex;flex-direction:column}
+.oc:hover{background:#0e0e0e}
+.oc::before{content:'';position:absolute;top:0;left:0;width:2px;height:0;background:var(--o);transition:height .55s var(--ease)}
+.oc:hover::before{height:100%}
+.oc-img{width:100%;height:160px;object-fit:cover;display:block;filter:brightness(.55) contrast(1.1) saturate(.65);transition:transform .7s var(--ease),filter .5s;flex-shrink:0}
+.oc:hover .oc-img{transform:scale(1.05);filter:brightness(.4) saturate(.5)}
+.oc-body{padding:1.75rem 1.5rem 2rem;flex:1;display:flex;flex-direction:column}
+.on_{font-size:.56rem;font-weight:800;letter-spacing:.22em;color:var(--o);margin-bottom:1.75rem}
+.oname{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.4rem,2vw,1.8rem);letter-spacing:-.04em;color:var(--wh);line-height:1;margin-bottom:.35rem}
+.osub{font-family:'Archivo',sans-serif;font-weight:300;font-style:italic;font-size:.85rem;color:var(--gr);display:block;margin-bottom:1rem}
+.otxt{font-size:.78rem;line-height:1.65;color:var(--mt);letter-spacing:.01em;margin-top:auto}
+
+/* ─── S5 PORTFOLIO ─── */
+#s5{background:var(--bk2);z-index:50;padding:clamp(3rem,5vw,5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,3vw,3rem);display:flex;flex-direction:column;justify-content:flex-start;min-height:100svh;overflow:visible}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:1.5rem}
+.pt{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,3.8rem);letter-spacing:-.05em;line-height:.9;color:var(--wh)}
+.pt em{font-style:italic;font-weight:300;color:rgba(248,246,242,.25)}
+.pn{font-size:.75rem;color:var(--mt);letter-spacing:.05em;text-align:right;line-height:1.6}
+.pg{display:grid;grid-template-columns:7fr 5fr;gap:1px;background:var(--bd)}
+.pi{height:clamp(200px,26vh,320px)}
+.pi{position:relative;overflow:hidden;cursor:pointer}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) contrast(1.1) saturate(.6);transition:transform .9s var(--ease),filter .5s;display:block}
+.pi:hover img{transform:scale(1.07);filter:brightness(.38) saturate(.5)}
+.pov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.75rem}
+.pcat{font-size:.58rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--o);margin-bottom:.3rem;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .4s var(--ease)}
+.pname{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.03em;color:var(--wh);line-height:1.05;opacity:0;transform:translateY(6px);transition:opacity .35s .05s,transform .4s var(--ease) .05s}
+.ploc{font-size:.75rem;color:rgba(248,246,242,.6);margin-top:.5rem;letter-spacing:.02em;line-height:1.55;opacity:0;transform:translateY(6px);transition:opacity .35s .1s,transform .4s var(--ease) .1s;max-width:42ch}
+.pi:hover .pcat,.pi:hover .pname,.pi:hover .ploc{opacity:1;transform:none}
+
+/* ─── S6 DLACZEGO ─── */
+#s6{background:var(--dk);z-index:60;padding:clamp(4rem,7vw,6.5rem) clamp(1.5rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;min-height:100svh}
+.wh{margin-bottom:3.5rem}
+.wht{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2.5rem,5.5vw,6rem);letter-spacing:-.05em;line-height:.88;color:var(--wh)}
+.wht .li{font-weight:300;font-style:italic;color:rgba(248,246,242,.28)}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd)}
+.wc{background:var(--dk);padding:2.25rem 1.75rem;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+.wc:hover{background:#1e1e1e}
+.wc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.wc:hover::after{transform:scaleX(1)}
+.wbn{font-family:'Archivo',sans-serif;font-weight:900;font-size:5.5rem;letter-spacing:-.08em;color:rgba(242,92,5,.05);line-height:1;margin-bottom:1.5rem;transition:color .4s}
+.wc:hover .wbn{color:rgba(242,92,5,.14)}
+.wct{font-family:'Archivo',sans-serif;font-weight:700;font-size:.92rem;letter-spacing:-.02em;color:var(--wh);margin-bottom:.6rem}
+.wcx{font-size:.78rem;line-height:1.65;color:var(--mt);letter-spacing:.01em}
+
+/* ─── S7 KONTAKT ─── */
+#s7{background:var(--bk);z-index:70;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(4rem,7vw,6.5rem) clamp(1.5rem,5vw,4rem);position:relative;overflow:hidden}
+.kdeco{position:absolute;bottom:-3rem;left:50%;transform:translateX(-50%);font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(5rem,18vw,20rem);letter-spacing:-.06em;color:rgba(242,92,5,.03);white-space:nowrap;pointer-events:none;user-select:none;line-height:1}
+.kttl{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(3rem,9vw,10.5rem);letter-spacing:-.05em;line-height:.88;color:var(--wh);margin-bottom:1.75rem;position:relative}
+.kttl em{font-style:italic;font-weight:300;color:rgba(248,246,242,.25)}
+.ksub{font-size:.95rem;color:var(--gr);max-width:42ch;line-height:1.75;margin-bottom:2.5rem;letter-spacing:.01em;position:relative}
+.kemail{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.1rem,2.8vw,2.2rem);letter-spacing:-.03em;color:var(--o);text-decoration:none;border-bottom:2px solid rgba(242,92,5,.25);padding-bottom:.25rem;display:inline-block;margin-bottom:2.5rem;position:relative;transition:border-color .2s}
+.kemail:hover{border-color:var(--o)}
+.krow{display:flex;align-items:center;gap:2.5rem;justify-content:center;position:relative;flex-wrap:wrap}
+.ki{text-align:center}
+.kl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mt);margin-bottom:.3rem}
+.kv{font-family:'Archivo',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:-.01em;color:var(--wh)}
+.kv a{color:inherit;text-decoration:none;transition:color .2s}
+.kv a:hover{color:var(--o)}
+.kdiv{width:1px;height:2.5rem;background:var(--bd)}
+
+/* ─── LOGO SECTION (prominent) ─── */
+.logo-section{display:flex;align-items:center;justify-content:center;margin-bottom:3rem;position:relative}
+.logo-section .logo-big-svg{height:clamp(3rem,8vw,6rem);width:auto;opacity:.9}
+
+/* ─── FOOTER ─── */
+footer{position:relative;z-index:80;background:var(--bk2);border-top:1px solid var(--bd);padding:2rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.fl{text-decoration:none}
+.fc{font-size:.7rem;color:var(--mt);letter-spacing:.04em}
+
+/* ─── KEYFRAMES ─── */
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes lu{to{transform:translateY(0)}}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── REVEAL ─── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.on,.rv-l.on,.rv-r.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  #s3{grid-template-columns:1fr}
+  .s3l{border-right:none;border-bottom:1px solid var(--bd)}
+  .og{grid-template-columns:1fr 1fr}
+  .wg{grid-template-columns:1fr 1fr}
+  .pg{grid-template-columns:1fr}
+  .pi{height:280px}
+  .oh{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:640px){
+  .og{grid-template-columns:1fr}
+  .wg{grid-template-columns:1fr}
+  .h-bar{grid-template-columns:1fr}
+  .h-meta{text-align:left}
+  .krow{gap:1.25rem}
+  .kdiv{width:3rem;height:1px}
+  footer{flex-direction:column;text-align:center}
+  .cur,.cur-r,.h-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- BG CANVAS -->
+<canvas id="bg-canvas"></canvas>
+<div class="scl" id="scl"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo-wrap">
+    <span class="logo-am">AM</span><span class="logo-tech">tech</span><span class="logo-dot">.</span>
+  </a>
+  <a href="tel:+48512697363" class="nav-tel">+48 512 697 363</a>
+</nav>
+
+<!-- S1: HERO -->
+<section class="sec" id="s1">
+  <div class="h-top">
+    <div class="h-tag">Stolarka PCV i Aluminium · Łęki, Małopolska</div>
+    <h1 class="h-ttl">
+      <span class="ln"><span>Precyzja</span></span>
+      <span class="ln"><span>w każdym</span></span>
+      <span class="ln"><span>oknie.</span></span>
+    </h1>
+    <div class="h-bar">
+      <p class="h-desc">AMtech to firma z wieloletnim doświadczeniem w profesjonalnym montażu okien, drzwi, rolet, żaluzji fasadowych i pergol. Obsługujemy klientów indywidualnych, firmy i instytucje, które cenią jakość i trwałość.</p>
+      <div class="h-meta">Łęki 82, 33-314<br>+48 512 697 363<br>+48 531 824 681</div>
+    </div>
+  </div>
+  <div class="h-hint">
+    <div class="h-hint-l"></div>
+    <span class="h-hint-t">Przewiń</span>
+  </div>
+</section>
+
+<!-- S2: MARQUEE -->
+<section id="s2">
+  <div class="mq">
+    <div class="mi"><span class="md"></span>Stolarka PCV</div>
+    <div class="mi"><span class="md"></span>Aluminium</div>
+    <div class="mi"><span class="md"></span>Rolety</div>
+    <div class="mi"><span class="md"></span>Żaluzje Fasadowe</div>
+    <div class="mi"><span class="md"></span>Moskitiery</div>
+    <div class="mi"><span class="md"></span>Drzwi Zewnętrzne</div>
+    <div class="mi"><span class="md"></span>Bramy Garażowe</div>
+    <div class="mi"><span class="md"></span>Pergole</div>
+    <div class="mi"><span class="md"></span>Smart Home</div>
+    <div class="mi"><span class="md"></span>Stolarka PCV</div>
+    <div class="mi"><span class="md"></span>Aluminium</div>
+    <div class="mi"><span class="md"></span>Rolety</div>
+    <div class="mi"><span class="md"></span>Żaluzje Fasadowe</div>
+    <div class="mi"><span class="md"></span>Moskitiery</div>
+    <div class="mi"><span class="md"></span>Drzwi Zewnętrzne</div>
+    <div class="mi"><span class="md"></span>Bramy Garażowe</div>
+    <div class="mi"><span class="md"></span>Pergole</div>
+    <div class="mi"><span class="md"></span>Smart Home</div>
+  </div>
+</section>
+
+<!-- S3: O NAS -->
+<section class="sec" id="s3">
+  <div class="s3l">
+    <p class="stag rv">O firmie AMtech</p>
+    <h2 class="bt rv d1">Budujemy<br>więcej niż<br><em>okna.</em></h2>
+    <p class="bdy rv d2">AMtech to firma z wieloletnim doświadczeniem, specjalizująca się w profesjonalnym montażu okien, drzwi, rolet i pergol. Nasze usługi kierujemy do klientów indywidualnych, firm i instytucji, które stawiają na jakość i trwałość — bez kompromisów.</p>
+    <div class="stats rv d3">
+      <div class="stat"><span class="sn" data-count="15">0<sup>+</sup></span><span class="sl">Lat doświadczenia</span></div>
+      <div class="stat"><span class="sn" data-count="500">0<sup>+</sup></span><span class="sl">Realizacji</span></div>
+      <div class="stat"><span class="sn" data-count="100">0<sup>%</sup></span><span class="sl">Gwarancji</span></div>
+    </div>
+  </div>
+  <div class="s3r">
+    <img src="assets/p9_img0.jpg" alt="Montaż okien AMtech" class="s3-img rv-r">
+    <div class="feats rv-r d2">
+      <div class="feat"><span class="fn">01</span><div><div class="ft">Profesjonalizm</div><div class="fx">Doświadczeni specjaliści dbający o każdy detal montażu.</div></div></div>
+      <div class="feat"><span class="fn">02</span><div><div class="ft">Sprawdzeni producenci</div><div class="fx">Współpracujemy z renomowanymi producentami z całej Europy.</div></div></div>
+      <div class="feat"><span class="fn">03</span><div><div class="ft">Indywidualne podejście</div><div class="fx">Każdy projekt jest dla nas unikalny — zawsze dostosowujemy się do potrzeb klienta.</div></div></div>
+      <div class="feat"><span class="fn">04</span><div><div class="ft">Kompleksowa obsługa</div><div class="fx">Od konsultacji, przez projekt, aż po montaż i serwis.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S4: OFERTA -->
+<section class="sec" id="s4">
+  <div class="oh">
+    <div>
+      <p class="stag rv">Nasza oferta</p>
+      <h2 class="ot rv d1">Stolarka<br><em>okienna</em><br>i więcej.</h2>
+    </div>
+    <p class="od rv d2">Kompleksowa oferta dla domu i obiektu komercyjnego — okna, drzwi, rolety, pergole i bramy garażowe.</p>
+  </div>
+  <div class="og">
+    <div class="oc rv d1">
+      <img src="assets/p3_img1.jpg" alt="Okna PVC i aluminium AMtech" class="oc-img">
+      <div class="oc-body">
+        <div class="on_">01</div>
+        <div class="oname">Okna<span class="osub">PCV i aluminium</span></div>
+        <p class="otxt">Montaż okien PVC, aluminiowych i drewnianych. Szeroki wybór energooszczędnych rozwiązań. Doradztwo w doborze okien dopasowanych do potrzeb klienta.</p>
+      </div>
+    </div>
+    <div class="oc rv d2">
+      <img src="assets/p4_img0.jpg" alt="Drzwi zewnętrzne AMtech" class="oc-img">
+      <div class="oc-body">
+        <div class="on_">02</div>
+        <div class="oname">Drzwi<span class="osub">zewnętrzne i wewnętrzne</span></div>
+        <p class="otxt">Drzwi antywłamaniowe, ognioodporne i akustyczne. Indywidualne wzornictwo i wykończenia na zamówienie.</p>
+      </div>
+    </div>
+    <div class="oc rv d3">
+      <img src="assets/p8_img0.jpg" alt="Rolety i żaluzje fasadowe AMtech" class="oc-img">
+      <div class="oc-body">
+        <div class="on_">03</div>
+        <div class="oname">Rolety<span class="osub">i żaluzje fasadowe</span></div>
+        <p class="otxt">Rolety zewnętrzne, żaluzje fasadowe, moskitiery i żaluzje dzień-noc. Automatyka i integracja Smart Home.</p>
+      </div>
+    </div>
+    <div class="oc rv d4">
+      <img src="assets/p7_img2.jpg" alt="Pergole aluminiowe AMtech" class="oc-img">
+      <div class="oc-body">
+        <div class="on_">04</div>
+        <div class="oname">Pergole<span class="osub">i zadaszenia</span></div>
+        <p class="otxt">Pergole aluminiowe i drewniane z systemami lamelek. Odporne na warunki atmosferyczne, estetyczne wykończenia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S5: REALIZACJE -->
+<section class="sec" id="s5">
+  <div class="ph">
+    <div>
+      <p class="stag rv">Realizacje</p>
+      <h2 class="pt rv d1">Nasze<br>projekty<br><em>mówią same.</em></h2>
+    </div>
+    <div class="pn rv d2">Małopolska i cała Polska<br>Domy · Apartamenty · Obiekty komercyjne</div>
+  </div>
+  <div class="pg rv d2">
+    <div class="pi">
+      <img src="assets/p3_img0.jpg" alt="Willa z panoramicznym przeszkleniem">
+      <div class="pov">
+        <div class="pcat">Dom Górski · Małopolska · 2023</div>
+        <div class="pname">Willa z panoramicznym przeszkleniem</div>
+        <div class="ploc">Aluminium antracyt RAL 7016 · okna tarasowe przesuwne · duże przeszklenia połaciowe. Realizacja obejmowała kompletną wymianę stolarki w domu jednorodzinnym oraz montaż systemu rolet zewnętrznych.</div>
+      </div>
+    </div>
+    <div class="pi">
+      <img src="assets/p9_img3.jpg" alt="Fasada szklana hala">
+      <div class="pov">
+        <div class="pcat">Obiekt Komercyjny · Małopolska · 2023</div>
+        <div class="pname">Fasada szklana — hala produkcyjna</div>
+        <div class="ploc">System fasadowy aluminiowy · przeszklenie na wysokość 8 m · szkło antywłamaniowe P4. Kompleksowy montaż elewacji szklanej z izolacją termiczną i akustyczną klasy premium.</div>
+      </div>
+    </div>
+    <div class="pi">
+      <img src="assets/p1_img0.jpg" alt="Przeszklona klatka schodowa">
+      <div class="pov">
+        <div class="pcat">Budynek Wielorodzinny · Małopolska · 2024</div>
+        <div class="pname">Przeszklona klatka schodowa</div>
+        <div class="ploc">Aluminium RAL 7016 · bezramowe przeszklenie od parteru po dach · szkło bezpieczne VSG. Montaż szklanego szybu klatki schodowej z wbudowaną wentylacją i systemem nawiewu.</div>
+      </div>
+    </div>
+    <div class="pi">
+      <img src="assets/p3_img3.jpg" alt="Dom z pergolą i szklarnią">
+      <div class="pov">
+        <div class="pcat">Dom z ogrodem · Małopolska · 2024</div>
+        <div class="pname">Szklany salon z pergolą tarasową</div>
+        <div class="ploc">Drewno klejone + PCV biały · pergola aluminiowa z lamelami · okna skrzynkowe. Projekt łączy ciepło drewna z funkcjonalnością aluminium — pergola z automatycznym sterowaniem.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S6: DLACZEGO -->
+<section class="sec" id="s6">
+  <div class="wh rv">
+    <h2 class="wht">Dlaczego<br>warto nam<br><span class="li">zaufać?</span></h2>
+  </div>
+  <div class="wg">
+    <div class="wc rv d1"><div class="wbn">01</div><div class="wct">Lata doświadczenia</div><p class="wcx">Wieloletnia praktyka w branży stolarki budowlanej — setki projektów na terenie Małopolski i całej Polski.</p></div>
+    <div class="wc rv d2"><div class="wbn">02</div><div class="wct">Gwarancja na usługi</div><p class="wcx">Udzielamy gwarancji na wszystkie wykonywane usługi i dostarczone produkty. Twój spokój ducha jest dla nas priorytetem.</p></div>
+    <div class="wc rv d3"><div class="wbn">03</div><div class="wct">Szybka realizacja</div><p class="wcx">Krótkie terminy realizacji przy zachowaniu najwyższej jakości. Cenimy Twój czas tak samo jak swój.</p></div>
+    <div class="wc rv d4"><div class="wbn">04</div><div class="wct">Konkurencyjne ceny</div><p class="wcx">Uczciwe wyceny bez ukrytych kosztów. Jakość premium w przystępnej cenie — bez kompromisów w standardach.</p></div>
+  </div>
+</section>
+
+<!-- S7: KONTAKT -->
+<section class="sec" id="s7">
+  <div class="kdeco">AMTECH</div>
+  <!-- Prominent logo in contact section -->
+  <div class="logo-section rv">
+    <div style="font-family:'Archivo',sans-serif;line-height:1;display:flex;align-items:baseline;gap:0">
+      <span style="font-weight:300;font-style:italic;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.05em;color:rgba(248,246,242,.45)">AM</span><span style="font-weight:900;font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.05em;color:var(--wh)">tech</span><span style="font-weight:900;font-size:clamp(3rem,7vw,6rem);color:var(--o);line-height:0;margin-left:2px">.</span>
+    </div>
+  </div>
+  <p class="stag rv d1" style="justify-content:center">Kontakt</p>
+  <h2 class="kttl rv d2">Zacznij<br>swój<br><em>projekt.</em></h2>
+  <p class="ksub rv d3">Napisz lub zadzwoń — wrócimy z wyceną najszybciej jak to możliwe. Konsultacja jest bezpłatna i do niczego nie zobowiązuje.</p>
+  <a href="mailto:amtech@onet.pl" class="kemail rv d4">amtech@onet.pl</a>
+  <div class="krow rv d5">
+    <div class="ki"><div class="kl">Telefon 1</div><div class="kv"><a href="tel:+48512697363">+48 512 697 363</a></div></div>
+    <div class="kdiv"></div>
+    <div class="ki"><div class="kl">Telefon 2</div><div class="kv"><a href="tel:+48531824681">+48 531 824 681</a></div></div>
+    <div class="kdiv"></div>
+    <div class="ki"><div class="kl">Adres</div><div class="kv">Łęki 82, 33-314 Łęki</div></div>
+    <div class="kdiv"></div>
+    <div class="ki"><div class="kl">Godziny</div><div class="kv">Pon–Sob 8:00–18:00</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="fl" style="text-decoration:none;display:flex;align-items:baseline;gap:0;font-family:'Archivo',sans-serif;line-height:1">
+    <span style="font-weight:300;font-style:italic;font-size:1.25rem;letter-spacing:-.05em;color:rgba(248,246,242,.45)">AM</span><span style="font-weight:900;font-size:1.25rem;letter-spacing:-.05em;color:var(--wh)">tech</span><span style="font-weight:900;font-size:1.5rem;color:var(--o);line-height:0;margin-left:1px">.</span>
+  </a>
+  <p class="fc">© 2024 AMtech · Łęki 82, 33-314 Łęki · amtech@onet.pl</p>
+</footer>
+
+<script>
+/* ─── BG CANVAS: dot grid + mouse glow ─── */
+(function() {
+  const c = document.getElementById('bg-canvas');
+  const ctx = c.getContext('2d');
+  let W, H, dots = [], mx = -9999, my = -9999, scrollY = 0;
+  const SPACING = 32, RADIUS = 1.5, GLOW = 260, STRENGTH = 75;
+
+  function resize() {
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+    dots = [];
+    for (let x = SPACING / 2; x < W; x += SPACING)
+      for (let y = SPACING / 2; y < H; y += SPACING)
+        dots.push({ bx: x, by: y, x, y });
+  }
+
+  // Dots get brighter as user scrolls past hero
+  function getScrollFactor() {
+    const vh = window.innerHeight;
+    return Math.min(1, scrollY / vh);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const sf = getScrollFactor();
+    const baseBrightness = 0.07 + sf * 0.1; // grows from 0.07 to 0.17 after hero
+
+    // Orange radial glow following mouse — stronger after scroll
+    const glowAlpha = 0.09 + sf * 0.1;
+    const grad = ctx.createRadialGradient(mx, my, 0, mx, my, GLOW * 2);
+    grad.addColorStop(0, `rgba(242,92,5,${glowAlpha})`);
+    grad.addColorStop(0.4, `rgba(242,92,5,${glowAlpha * 0.35})`);
+    grad.addColorStop(1, 'rgba(242,92,5,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Dots
+    dots.forEach(d => {
+      const dx = mx - d.bx, dy = my - d.by;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const pull = Math.max(0, 1 - dist / GLOW);
+      const pushX = pull * pull * STRENGTH * (-dx / (dist || 1));
+      const pushY = pull * pull * STRENGTH * (-dy / (dist || 1));
+      d.x += (d.bx + pushX - d.x) * 0.1;
+      d.y += (d.by + pushY - d.y) * 0.1;
+
+      const brightness = baseBrightness + pull * 0.32;
+      const r = RADIUS + pull * 1.6 + sf * 0.4;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(248,246,242,${brightness})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  resize();
+  draw();
+})();
+
+/* ─── SCROLL PROGRESS ─── */
+const scl = document.getElementById('scl');
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  scl.style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100) + '%';
+}, { passive: true });
+
+/* ─── CURSOR ─── */
+const cur = document.getElementById('cur'), ring = document.getElementById('cur-r');
+let mx2 = 0, my2 = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx2 = e.clientX; my2 = e.clientY; });
+(function animC() {
+  cur.style.left = mx2 + 'px'; cur.style.top = my2 + 'px';
+  rx += (mx2 - rx) * 0.1; ry += (my2 - ry) * 0.1;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animC);
+})();
+document.querySelectorAll('a,button,.pi,.oc,.wc,.feat').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.classList.add('big'); ring.classList.add('big'); });
+  el.addEventListener('mouseleave', () => { cur.classList.remove('big'); ring.classList.remove('big'); });
+});
+
+/* ─── NAV SCROLL ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('sc', window.scrollY > 50);
+}, { passive: true });
+
+/* ─── STACKED SECTIONS — smooth overlap ─── */
+const secs = [...document.querySelectorAll('.sec')];
+// Easing: ease-out curve for smoother feel
+function easeOut(t) { return 1 - Math.pow(1 - t, 2); }
+
+function stackTick() {
+  const vh = window.innerHeight;
+  secs.forEach((s, i) => {
+    const next = secs[i + 1];
+    if (!next) return;
+    const r = s.getBoundingClientRect();
+    // p = 0 when next section starts entering, 1 when fully covered
+    const raw = Math.max(0, Math.min(1, -r.top / vh));
+    const p = easeOut(raw);
+    if (raw > 0 && raw < 1) {
+      const scale = 1 - p * 0.045;
+      const ty = p * -28;
+      const op = 1 - p * 0.32;
+      const br = p * 18;
+      s.style.transform = `scale(${scale.toFixed(4)}) translateY(${ty.toFixed(2)}px)`;
+      s.style.opacity = op.toFixed(3);
+      s.style.borderRadius = `0 0 ${br.toFixed(1)}px ${br.toFixed(1)}px`;
+    } else if (raw <= 0) {
+      s.style.transform = '';
+      s.style.opacity = '';
+      s.style.borderRadius = '';
+    }
+  });
+}
+window.addEventListener('scroll', stackTick, { passive: true });
+stackTick();
+
+// Trigger hero bg zoom-in
+setTimeout(() => document.getElementById('s1').classList.add('loaded'), 100);
+
+/* ─── REVEAL ─── */
+const rvEls = [...document.querySelectorAll('.rv,.rv-l,.rv-r')];
+function checkRv() {
+  const vh = window.innerHeight;
+  rvEls.forEach(el => {
+    if (el.classList.contains('on')) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < vh * 0.9 && r.bottom > 0) el.classList.add('on');
+  });
+}
+window.addEventListener('scroll', checkRv, { passive: true });
+checkRv(); setTimeout(checkRv, 300); setTimeout(checkRv, 800);
+
+/* ─── COUNT UP ─── */
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = +el.dataset.count;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const span = el.querySelector('span') || el;
+      const start = performance.now();
+      (function tick(now) {
+        const t = Math.min((now - start) / 1600, 1);
+        span.textContent = Math.round((1 - Math.pow(1 - t, 3)) * target);
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  obs.observe(el);
+});
+
+/* ─── HERO PARALLAX ─── */
+const himg = document.querySelector('.h-img img');
+if (himg) window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight * 1.5)
+    himg.style.transform = `scale(1) translateY(${window.scrollY * 0.2}px)`;
+}, { passive: true });
+
+/* ─── MAGNETIC ─── */
+document.querySelectorAll('.kemail').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .15}px,${(e.clientY - r.top - r.height/2) * .15}px)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transition = 'transform .5s var(--ease),border-color .2s';
+    el.style.transform = '';
+    setTimeout(() => el.style.transition = '', 500);
+  });
+});
+</script>
+</body>
+</html>
