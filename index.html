@@ -247,6 +247,29 @@ footer{position:relative;z-index:80;background:var(--bk2);border-top:1px solid v
   .kdiv{width:3rem;height:1px}
   footer{flex-direction:column;text-align:center}
   .cur,.cur-r,.h-hint{display:none}
+
+  /* ── MOBILE: wyłącz sticky stacking, normalne scrollowanie ── */
+  .sec{
+    position:relative !important;
+    min-height:auto !important;
+    overflow:visible !important;
+    transform:none !important;
+    opacity:1 !important;
+    border-radius:0 !important;
+    transition:none !important;
+    will-change:auto !important;
+  }
+  #s1{height:auto !important; min-height:100svh !important}
+  #s4,#s5,#s6{overflow:visible !important; min-height:auto !important}
+  #s3{min-height:auto !important}
+  .s3-img{aspect-ratio:16/9;height:auto}
+  .oc-body{padding:1.25rem 1rem 1.5rem}
+  .oc-img{height:200px}
+  .pi{height:260px}
+  .stats{flex-direction:column;gap:1.5rem}
+  .stat{border-right:none;border-bottom:1px solid var(--bd);padding-bottom:1rem;margin-right:0;padding-right:0}
+  .stat:last-child{border-bottom:none;padding-bottom:0}
+  .krow{flex-direction:column;gap:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
@@ -567,13 +590,14 @@ const secs = [...document.querySelectorAll('.sec')];
 function easeOut(t) { return 1 - Math.pow(1 - t, 2); }
 
 function stackTick() {
+  if (window.innerWidth <= 640) return; // mobile — brak efektu
   const vh = window.innerHeight;
   secs.forEach((s, i) => {
     const next = secs[i + 1];
     if (!next) return;
     const r = s.getBoundingClientRect();
-    // p = 0 when next section starts entering, 1 when fully covered
-    const raw = Math.max(0, Math.min(1, -r.top / vh));
+    // Transition w 40% viewport — 2.5x szybciej niż poprzednio
+    const raw = Math.max(0, Math.min(1, -r.top / (vh * 0.4)));
     const p = easeOut(raw);
     if (raw > 0 && raw < 1) {
       const scale = 1 - p * 0.045;
